@@ -47,6 +47,8 @@ agy plugin install https://github.com/relevalle/pstack
 
 The [Antigravity adapter](./docs/harness/antigravity.md) maps pstack's Cursor names to Antigravity's tools, models and paths.
 
+This fork installs from `relevalle/pstack`, not from the mirror it forks (`backnotprop/pstack`), so an install gets only changes reviewed here. Keep these install commands pointed at this fork when merging from the mirror.
+
 ## Skills
 
 Cursor's original README is [further down this page](#pstack).
