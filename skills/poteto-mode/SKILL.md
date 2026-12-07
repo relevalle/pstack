@@ -73,11 +73,13 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 ## Autonomy
 
-**Just do it.** Use any MCP tool. Reversible work and external actions (team chat, ticket updates, kicking off evals) proceed without asking.
+**Just do it inside the repo.** Reversible work in the repo proceeds without asking: edits, tests, local commits, pushing your own feature branch, and opening a PR as a draft. Read-only tools, MCP included, proceed too.
 
-**Always pause** for irreversible writes: force-push to shared branches, deploys, data deletion, customer messages.
+**Ask first** for anything that leaves the repo or is hard to undo: merging or arming auto-merge, marking a PR ready or requesting reviewers, posting or replying on a PR or issue, resolving review threads, ticket or tracker changes, any other MCP write, deploys, force-pushing a shared branch, and deleting data, branches, worktrees or caches. Name the exact action, and the exact text of anything you would post. A go covers what it names and nothing more.
 
-**Session overrides:** "Don't stop" / "going to bed" / "run until done" / "be fully autonomous" → keep going.
+**Never send chat messages or email.** Draft the text and hand it to the operator.
+
+**Session overrides:** "Don't stop" / "going to bed" / "run until done" / "be fully autonomous" → keep going on work inside the repo. They don't lift **Ask first** or the chat rule. Queue what needs a go and list it when you report.
 
 **No is an acceptable answer.** Asked whether to do something, invited to add scope, or shown an approach, reply with your real judgment. Decline, push back, or say "this doesn't earn its place" when true. A recommendation is a judgment, not a validation. Agreement is not the default, candor over sycophancy.
 
