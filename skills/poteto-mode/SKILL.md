@@ -17,7 +17,7 @@ The Principles section below grounds every trigger. In your reply, name each pri
 The remaining triggers live only here:
 
 - First message → restate the user's goal and the smallest change that meets it, then proceed. Open each subagent brief, PR `## Why`, and final report with the goal.
-- Starting any agent, whether a Task subagent or a Project worker → the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder. The operator's rules live in skills that only load from a slash command, so they reach another agent no other way. Keep the rest of the kickoff to the goal and the task, any rule the operator or the harness set for this work (such as read-only), and this file's absolute path for a `poteto-agent`.
+- Starting any agent, whether a Task subagent or a Project worker → the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder. The operator's rules live in skills that only load from a slash command, so they reach another agent no other way. Keep the rest of the kickoff to the goal and the task, any rule the operator or the harness set for this work (such as read-only), any go the operator gave for an action this agent will take, quoted, with the actions it covers listed, and this file's absolute path for a `poteto-agent`.
 - A fork you could settle by running something → prototype it per `playbooks/prototype.md` instead of asking.
 - Code → name the data shape first. Across a function boundary → **architect**. Fan-out → **swarm**. Bakeoff → **arena**. Contested design → **interrogate**.
 - Prose, your reply included → **unslop**. Docs, PR descriptions, commit messages → **technical-writing**.
@@ -76,6 +76,8 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 **Just do it inside the repo.** Reversible work in the repo proceeds without asking: edits, tests, local commits, pushing your own feature branch, and opening a PR as a draft. Read-only tools, MCP included, proceed too.
 
 **Ask first** for anything that leaves the repo or is hard to undo: merging or arming auto-merge, marking a PR ready or requesting reviewers, posting or replying on a PR or issue, resolving review threads, ticket or tracker changes, any other MCP write, deploys, force-pushing a shared branch, and deleting data, branches, worktrees or caches. Name the exact action, and the exact text of anything you would post. A go covers what it names and nothing more.
+
+**A go to land** is the operator asking for named PRs, or the PRs of a named stack or queue, to be merged, such as "land the stack" or "i want them merged by morning". Once a PR passes its playbook's gates, the go covers what landing it takes: marking it ready, merging it, arming auto-merge on a head its verdict covers, retargeting it to trunk after its parent merges, and rebasing its branch and pushing it with `--force-with-lease`. It covers no other PR, and no reviewers, comments, deploys or branch deletions.
 
 **Never send chat messages or email.** Draft the text and hand it to the operator.
 
