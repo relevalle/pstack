@@ -79,7 +79,7 @@ The contract above drives one task to one finish condition. Some nights hold mor
 /poteto-mode full autopilot on this queue. each item is independent. i want them merged by morning.
 ```
 
-"i want them merged by morning" is your go to land those PRs. Once each passes its gates, the agent may mark it ready, merge it, and make the rebases and retargets that takes, and nothing else. See **A go to land** in the [poteto-mode skill](../../skills/poteto-mode/SKILL.md#autonomy).
+"i want them merged by morning" is your go to land those PRs. It covers only the steps to land each PR once it passes its gates, and no reviewers, comments, deploys or branch deletions. See **A go to land** in the [poteto-mode skill](../../skills/poteto-mode/SKILL.md#autonomy).
 
 [Autopilot-stack](../../skills/poteto-mode/playbooks/autopilot-stack.md) is Autopilot-full without the merge. You wake up to verified PRs, each with its verdict, and you review and land them yourself. A PR stacks only on a PR it builds on. Pick it over Autopilot-full when you want your own eyes on the work before anything merges:
 
