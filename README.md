@@ -23,7 +23,7 @@ agy plugin install https://github.com/relevalle/pstack
 
 The [Antigravity adapter](./docs/harness/antigravity.md) maps pstack's Cursor names to Antigravity's tools, models and paths.
 
-This fork installs from `relevalle/pstack`, not from the mirror it forks (`backnotprop/pstack`), so an install with these commands gets only changes reviewed here. The same commands are in `docs/harness/antigravity.md` and `skills/poteto-help/SKILL.md`, and any install command a merge adds points at this fork too.
+This fork installs from `relevalle/pstack`, not from the mirror it forks (`backnotprop/pstack`), so an install with these commands gets only changes reviewed here. `docs/harness/antigravity.md` repeats both, `skills/poteto-help/SKILL.md` repeats the `npx` one, and any install command a merge adds points at this fork too.
 
 ## Skills
 
@@ -74,7 +74,7 @@ This fork runs every subagent, panel seat, judge and second opinion on a Claude 
 
 ## Merging from the mirror
 
-Merge on a branch cut from this fork's `main`, and land it through a draft pull request with a merge commit, not a squash or rebase, so the next sync starts from this one. Don't use GitHub's Sync fork button or `gh repo sync`: they skip the pull request, and `gh repo sync --force` resets this fork's changes away. Delete a `sync-mirror` branch left from the last sync first, both locally and on `origin`. If a command before the merge fails, stop.
+Merge on a branch cut from this fork's `main`, and land it through a draft pull request with a merge commit, not a squash or rebase, so the next sync starts from this one. Don't use GitHub's Sync fork button or `gh repo sync`: they can merge into `main` without a pull request, and `gh repo sync --force` can reset this fork's changes away. Delete a `sync-mirror` branch left from the last sync first, both locally and on `origin`. If a command before the merge fails, stop.
 
 ```bash
 git fetch origin
