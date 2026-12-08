@@ -50,7 +50,7 @@ Never copy Cursor's files onto `main` directly. That erases the edits.
    python3 mirror-assets/codex-policy.py
    ```
 
-   Then check that the fork's rules for a go survived the merge. It exits 1 and names each core rule in `worker.md` and `SKILL.md` that is missing or reworded. It can't see an added sentence that contradicts one or a rule elsewhere, so also read the merge's changes under `skills/poteto-mode/`, playbooks and references included. When it fails, restore the sentence; a sync never edits `mirror-assets/go-rules.py`:
+   Then check that the fork's rules for a go survived the merge. The script below exits 1 and names each core rule in `worker.md` and `SKILL.md` that is missing or reworded. It can't see an added sentence that contradicts one or a rule elsewhere, so also read the merge's changes under `skills/poteto-mode/`, playbooks and references included. When it fails, restore the sentence; a sync never edits `mirror-assets/go-rules.py`:
 
    ```bash
    python3 mirror-assets/go-rules.py
