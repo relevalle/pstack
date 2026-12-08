@@ -29,7 +29,7 @@ Never copy Cursor's files onto `main` directly. That erases the edits.
    git merge upstream
    ```
 
-   A conflict means Cursor changed a line this mirror also changed. Keep Cursor's new meaning and reapply the harness-neutral wording. Where Cursor's new meaning clashes with a fork rule that makes an agent ask before acting outside the repo, or never send chat or email, keep the fork's rule. These rules run through `skills/poteto-mode/`, its playbooks and references included, so treat any conflict there as touching them. `mirror-assets/go-rules.py` in step 3 checks the core ones.
+   A conflict means Cursor changed a line this mirror also changed. Keep Cursor's new meaning and reapply the harness-neutral wording. Where Cursor's new meaning clashes with a fork rule that makes an agent ask before acting outside the repo, or never send chat or email, keep the fork's rule. These rules run through `skills/poteto-mode/`, its playbooks and references included, so treat any conflict there as touching them. Step 3 checks the ones a clean merge changed.
 
    Also keep the community fixes listed under "What this mirror changes" in `README.md`, unless Cursor has shipped the same fix. Then take Cursor's version and drop the fix from that list.
 
@@ -50,11 +50,13 @@ Never copy Cursor's files onto `main` directly. That erases the edits.
    python3 mirror-assets/codex-policy.py
    ```
 
-   Then check that the fork's rules for a go survived the merge. The script below exits 1 and names each core rule in `worker.md` and `SKILL.md` that is missing, reworded, or parted from the rule before it by added text. It can't see a contradicting sentence added before or after a run of rules, or a rule elsewhere, so also read the merge's changes under `skills/poteto-mode/`, playbooks and references included. When it fails, restore the sentence; a sync never edits `mirror-assets/go-rules.py`:
+   Then check that the fork's rules for a go survived the merge. Read everything Cursor changed under `skills/poteto-mode/`, playbooks and references included:
 
    ```bash
-   python3 mirror-assets/go-rules.py
+   git diff upstream@{1} upstream -- skills/poteto-mode
    ```
+
+   Where a change drops, rewords, limits or loosens a rule that makes an agent ask before acting outside the repo, or never send chat or email, restore the fork's rule on `main`. A limit can be a new label, heading or lead-in above the rule, or a new sentence beside it.
 
 4. Add a row to the top of `SYNC-LOG.md` with the date, the upstream version, and the result. Add one also when nothing changed upstream.
 
