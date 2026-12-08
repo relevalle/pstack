@@ -64,10 +64,10 @@ The mirror also carries two community fixes that aren't upstream yet:
 
 This fork removes `make-bot-ui`. It installs Tailscale with `curl | sudo sh` and serves on `0.0.0.0`, which doesn't belong on a work laptop. Keep it removed when merging from the mirror.
 
-This fork also changes how agents treat an operator's go. They ask before anything that leaves the repo or is hard to undo, take a go only from the operator, pass it on to agents they start, and never send chat or email. Most of these rules are in `skills/poteto-mode/`, and some are in other skills, such as `principle-never-block-on-the-human`. Keep them when merging from the mirror: where an incoming change clashes with one, keep the fork's rule. Then read the merge's whole effect on this fork, and restore any of these rules that a change dropped, reworded, limited or loosened. A limit can be a new label, heading or lead-in above a rule, or a new sentence beside it.
+This fork also changes how agents treat an operator's go. They ask before anything that leaves the repo or is hard to undo, take a go only from the operator, pass it on to agents they start, and never send chat or email. Most of these rules are in `skills/poteto-mode/`, some are in other skills, such as `principle-never-block-on-the-human`, and a few are restated in `docs/` and further down this README. Keep them when merging from the mirror: where an incoming change clashes with one, keep the fork's rule. After committing the merge on the sync branch, read its whole effect on this fork, and restore any of these rules that a change dropped, reworded, limited or loosened. A limit can be a new label, heading or lead-in above a rule, or a new sentence beside it.
 
 ```bash
-git diff HEAD^1 HEAD
+git diff origin/main HEAD
 ```
 <!-- mirror:end -->
 
