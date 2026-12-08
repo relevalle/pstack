@@ -50,6 +50,12 @@ Never copy Cursor's files onto `main` directly. That erases the edits.
    python3 mirror-assets/codex-policy.py
    ```
 
+   Then check that the fork's rules for a go survived the merge. It exits 1 and names each missing rule:
+
+   ```bash
+   python3 mirror-assets/go-rules.py
+   ```
+
 4. Add a row to the top of `SYNC-LOG.md` with the date, the upstream version, and the result. Add one also when nothing changed upstream.
 
 5. Push both branches:
