@@ -29,7 +29,7 @@ Never copy Cursor's files onto `main` directly. That erases the edits.
    git merge upstream
    ```
 
-   A conflict means Cursor changed a line this mirror also changed. Keep Cursor's new meaning and reapply the harness-neutral wording.
+   A conflict means Cursor changed a line this mirror also changed. Keep Cursor's new meaning and reapply the harness-neutral wording. Keep the fork's rules for a go too. `mirror-assets/go-rules.py` in step 3 names them.
 
    Also keep the community fixes listed under "What this mirror changes" in `README.md`, unless Cursor has shipped the same fix. Then take Cursor's version and drop the fix from that list.
 
