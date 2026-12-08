@@ -8,9 +8,9 @@ Classify each Bugbot thread before acting:
 
 - `fix`: The comment identifies a plausible correctness, security, privacy, data loss, auth, billing, migration, idempotency, race, or shipped-behavior issue. Fix it in the lowest owning PR, then draft a reply with the commit SHA. Post it and resolve the thread only on the operator's go.
 - `dismiss`: The comment matches a documented low-risk noisy pattern, and the current code/context proves the concern does not need a code change. Draft a reply with a short reason. Post it and resolve the thread only on the operator's go.
-- `ask`: The comment is novel, high-severity, security/privacy/data-related, or ambiguous. Ask the user instead of guessing.
+- `ask`: The comment is novel, high-severity, security/privacy/data-related, or ambiguous. Don't guess, and leave the thread unanswered. If the operator started you, ask them with `AskQuestion`. If another agent started you, never call a question tool: report the thread to whoever started you, as `../worker.md` says, and move on.
 
-When in doubt, ask. Skipping a noisy code-quality comment is cheap; skipping a real data or security bug is not.
+When in doubt, classify it `ask`. Skipping a noisy code-quality comment is cheap; skipping a real data or security bug is not.
 
 ## Learned pattern format
 
