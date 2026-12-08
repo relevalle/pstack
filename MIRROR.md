@@ -29,7 +29,7 @@ Never copy Cursor's files onto `main` directly. That erases the edits.
    git merge upstream
    ```
 
-   A conflict means Cursor changed a line this mirror also changed. Keep Cursor's new meaning and reapply the harness-neutral wording. Where Cursor's new meaning clashes with the fork's rules for a go, keep the fork's rules. They are in `skills/poteto-mode/worker.md` and the Autonomy section of `skills/poteto-mode/SKILL.md`.
+   A conflict means Cursor changed a line this mirror also changed. Keep Cursor's new meaning and reapply the harness-neutral wording. Where Cursor's new meaning clashes with the fork's rules for a go, keep the fork's rules. They are spread through `skills/poteto-mode/worker.md` and `skills/poteto-mode/SKILL.md`, the kickoff rule included, so treat any conflict in either file as touching them.
 
    Also keep the community fixes listed under "What this mirror changes" in `README.md`, unless Cursor has shipped the same fix. Then take Cursor's version and drop the fix from that list.
 
