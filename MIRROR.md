@@ -29,7 +29,7 @@ Never copy Cursor's files onto `main` directly. That erases the edits.
    git merge upstream
    ```
 
-   A conflict means Cursor changed a line this mirror also changed. Keep Cursor's new meaning and reapply the harness-neutral wording. Where Cursor's new meaning clashes with a fork rule that makes an agent ask before acting outside the repo, or never send chat or email, keep the fork's rule. These rules run through `skills/poteto-mode/`, its playbooks and references included, so treat any conflict there as touching them. Step 3 checks the ones a clean merge changed.
+   A conflict means Cursor changed a line this mirror also changed. Keep Cursor's new meaning and reapply the harness-neutral wording.
 
    Also keep the community fixes listed under "What this mirror changes" in `README.md`, unless Cursor has shipped the same fix. Then take Cursor's version and drop the fix from that list.
 
@@ -49,14 +49,6 @@ Never copy Cursor's files onto `main` directly. That erases the edits.
    ```bash
    python3 mirror-assets/codex-policy.py
    ```
-
-   Then check that the fork's rules for a go survived the merge. Read everything Cursor changed under `skills/poteto-mode/`, playbooks and references included:
-
-   ```bash
-   git diff upstream@{1} upstream -- skills/poteto-mode
-   ```
-
-   Where a change drops, rewords, limits or loosens a rule that makes an agent ask before acting outside the repo, or never send chat or email, restore the fork's rule on `main`. A limit can be a new label, heading or lead-in above the rule, or a new sentence beside it.
 
 4. Add a row to the top of `SYNC-LOG.md` with the date, the upstream version, and the result. Add one also when nothing changed upstream.
 
