@@ -5,14 +5,12 @@ These sentences keep agents from acting outside the repo without the
 operator's go, and from sending chat or email at all. An upstream sync can
 drop or reword them without a conflict. This exits 1 and names each pinned
 sentence that is missing, reworded, commented out, or no longer starts a
-sentence, as when a label is put in front of it. Line wrapping and curly
-apostrophes don't count as changes.
+sentence, as when a label or list number is put in front of it. Line
+wrapping and curly quotes don't count as changes.
 
 Run from the repo root: python3 mirror-assets/go-rules.py
-With --self-test, it checks that deleting a pinned sentence, adding a word
-inside one, changing its case, putting a clause, label, bold label or bold
-sentence in front of one, or losing or commenting out a whole file is
-reported, and that rewrapping a file and curling its apostrophes is not.
+With --self-test, it also checks that each kind of change above is
+reported, and that rewrapping a file and curling its quotes is not.
 """
 
 import pathlib
@@ -56,8 +54,10 @@ RULES = {
 
 
 def normalize(text: str) -> str:
-    text = re.sub(r"<!--.*?-->", " ", text, flags=re.S)
-    return " ".join(text.replace("’", "'").split())
+    text = re.sub(r"<!--.*?(?:-->|\Z)", " ", text, flags=re.S)
+    for curly, straight in (("’", "'"), ("“", '"'), ("”", '"'), ("\ufeff", "")):
+        text = text.replace(curly, straight)
+    return " ".join(text.split())
 
 
 def missing(texts: dict) -> list:
@@ -71,7 +71,7 @@ def missing(texts: dict) -> list:
 
 def anchored(rule: str, text: str) -> bool:
     return any(
-        text[: m.start()].rstrip()[-1:] in ("", ".", "!", "?")
+        re.sub(r"(?:^|\s)\d+\.$", "", text[: m.start()].rstrip()).rstrip()[-1:] in ("", ".", "!", "?")
         for m in re.finditer(re.escape(rule), text)
     )
 
@@ -92,19 +92,22 @@ def self_test(texts: dict) -> int:
                 ("putting a label in front of", "In some runs: " + pin),
                 ("putting a bold label in front of", "**In some runs:** " + pin),
                 ("putting a bold sentence in front of", "**In some runs.** " + pin),
+                ("putting a numbered label in front of", "In some runs: 1. " + pin),
             )
             for edit, new in edits:
                 broken = dict(texts, **{rel: text.replace(pin, new)})
                 if (rel, rule) not in missing(broken):
                     failures.append(f"{edit} it is not reported: {rule}")
-        rewrapped = dict(texts, **{rel: text.replace(" ", "\n").replace("'", "’")})
+        rewrapped = dict(texts, **{rel: text.replace(" ", "\n").replace("'", "’").replace('"', "”")})
         if missing(rewrapped) != missing(texts):
             failures.append(f"rewrapping {rel} is reported")
-        if len(missing({k: v for k, v in texts.items() if k != rel})) < len(rules):
-            failures.append(f"a missing {rel} is not reported")
-        commented = dict(texts, **{rel: "<!-- " + texts.get(rel, "") + " -->"})
-        if len([m for m in missing(commented) if m[0] == rel]) < len(rules):
-            failures.append(f"a commented-out {rel} is not reported")
+        for change, broken in (
+            ("a missing", {k: v for k, v in texts.items() if k != rel}),
+            ("a commented-out", dict(texts, **{rel: "<!-- " + texts.get(rel, "") + " -->"})),
+            ("an unclosed comment over", dict(texts, **{rel: "<!-- " + texts.get(rel, "")})),
+        ):
+            if len([m for m in missing(broken) if m[0] == rel]) < len(rules):
+                failures.append(f"{change} {rel} is not reported")
     for line in failures:
         print(line)
     print(f"self-test: {'FAIL' if failures else 'ok'}")
