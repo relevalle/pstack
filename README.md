@@ -1,4 +1,4 @@
-<!-- mirror:start — this top section is specific to this fork. Everything after mirror:end is the upstream README from cursor/plugins/pstack, with a few of this fork's edits. To merge from the mirror, follow the end of "What this mirror changes". MIRROR.md is the mirror's own sync from Cursor. -->
+<!-- mirror:start — this top section is the mirror's, with this fork's edits. Everything after mirror:end is the upstream README from cursor/plugins/pstack, with the mirror's blog link and a few of this fork's edits. To merge from the mirror, follow "Merging from the mirror" below. MIRROR.md and SYNC-LOG.md are the mirror's own sync from Cursor; this fork doesn't run them. -->
 <h1 align="center">pstack — relevalle fork</h1>
 
 <p align="center">
@@ -23,7 +23,7 @@ agy plugin install https://github.com/relevalle/pstack
 
 The [Antigravity adapter](./docs/harness/antigravity.md) maps pstack's Cursor names to Antigravity's tools, models and paths.
 
-This fork installs from `relevalle/pstack`, not from the mirror it forks (`backnotprop/pstack`), so an install gets only changes reviewed here. Keep these install commands pointed at this fork when merging from the mirror.
+This fork installs from `relevalle/pstack`, not from the mirror it forks (`backnotprop/pstack`), so an install gets only changes reviewed here. Keep these install commands, and the ones in `docs/harness/antigravity.md` and `skills/poteto-help/SKILL.md`, pointed at this fork when merging from the mirror.
 
 ## Skills
 
@@ -62,18 +62,32 @@ The mirror also carries two community fixes that aren't upstream yet:
 - `no-comments` keeps a comment about an outside rule (a dependency, platform, or protocol) when it can't check the rule, and marks it for review instead of deleting it. A rejected review no longer stops the whole run. ([#14](https://github.com/backnotprop/pstack/issues/14))
 - `watch-pr` no longer adds a pull request from a fork to a watched stack, so a fork's review comments stay out of the agent's context, and it strips control characters from review paths, authors and comment text before printing them. Patch from [cursor/plugins#1194](https://github.com/cursor/plugins/pull/1194). ([cursor/plugins#1193](https://github.com/cursor/plugins/issues/1193))
 
+## What this fork changes
+
+This fork replaces the mirror's header and sponsor block with the note at the top of this page, and deletes their images from `mirror-assets/`.
+
 This fork removes `make-bot-ui`. It installs Tailscale with `curl | sudo sh` and serves on `0.0.0.0`, which doesn't belong on a work laptop. Keep it removed when merging from the mirror.
 
-This fork also changes how agents treat an operator's go. They ask before anything that leaves the repo or is hard to undo, take a go only from the operator, pass it on to agents they start, and never send chat or email. Most of these rules are in `skills/poteto-mode/`, some are in other skills, such as `principle-never-block-on-the-human`, and a few are restated in `docs/` and further down this README. Keep them when merging from the mirror, and keep the fork's rule wherever an incoming change clashes with one. A new skill or playbook that tells agents to post, reply, mark a PR ready or merge gets the same rules.
+This fork changes how agents treat an operator's go, their approval for one action. Agents ask before anything that leaves the repo or is hard to undo, take a go only from the operator, relay it to agents they start, never send chat or email, and let a stricter rule from their kickoff or harness win. Most of these rules are in `skills/poteto-mode/`, some are in other skills, such as `principle-never-block-on-the-human`, and a few are restated in `docs/` and further down this page. Where an incoming change clashes with one, keep the fork's rule. A new skill or playbook that tells agents to take an action on the **Ask first** list in `skills/poteto-mode/SKILL.md`, such as posting, replying, marking a PR ready or merging, gets the same rules.
 
-To merge from the mirror, cut a branch from this fork's `main` and land it through a pull request, rather than using GitHub's Sync fork button, which merges straight into `main` before anyone reads the change. After committing the merge, read its whole effect on this fork and restore any of this fork's changes above that a change dropped, reworded, limited or loosened. For the go rules, a limit can be a new label, heading, lead-in or sentence anywhere that narrows when a rule applies.
+This fork runs every subagent, panel seat, judge and second opinion on a Claude model, and never sends code, prompts, diffs or transcripts to another vendor's model. The rule is **Claude models only** in `skills/poteto-mode/SKILL.md`. The Claude defaults are in `arena`, `setup-pstack`, `swarm`, `no-prose`, `show-me-your-work`, `poteto-mode`'s eval playbook, `docs/harness/claude-code.md`, `docs/guide/` and further down this page. A new non-Claude model in a default or a step becomes a Claude one.
+
+## Merging from the mirror
+
+Merge on a branch cut from this fork's `main`, and land it through a draft pull request. Don't use GitHub's Sync fork button or `gh repo sync`: when nothing conflicts, they merge straight into `main` before anyone reads the change. Delete a `sync-mirror` branch left from the last sync first. If a command before the merge fails, stop.
 
 ```bash
 git fetch origin
-git switch -c sync-mirror origin/main
+git switch --no-track -c sync-mirror origin/main
 git fetch https://github.com/backnotprop/pstack main
 git merge FETCH_HEAD
+```
+
+If the merge says "Already up to date", there is nothing to land. Otherwise resolve any conflict and commit the merge. Then read its whole effect on this fork, and restore any of this fork's changes on this page that the merge dropped, reworded, limited or loosened. For the go rules, a limit can be a new label, heading, lead-in or sentence anywhere that narrows when a rule applies. Push the branch and open a draft pull request into this fork's `main`. If `main` moves before it lands, merge `origin/main` into the branch and read the diff again.
+
+```bash
 git diff origin/main...HEAD
+git push -u origin sync-mirror
 ```
 <!-- mirror:end -->
 
