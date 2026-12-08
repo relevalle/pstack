@@ -1,4 +1,4 @@
-<!-- mirror:start — this top section is specific to the mirror. Everything after mirror:end is the upstream README from cursor/plugins/pstack, unchanged. To sync with upstream, follow MIRROR.md. -->
+<!-- mirror:start — this top section is specific to this fork. Everything after mirror:end is the upstream README from cursor/plugins/pstack, with a few of this fork's edits. To merge from the mirror, follow the end of "What this mirror changes". MIRROR.md is the mirror's own sync from Cursor. -->
 <h1 align="center">pstack — relevalle fork</h1>
 
 <p align="center">
@@ -64,10 +64,16 @@ The mirror also carries two community fixes that aren't upstream yet:
 
 This fork removes `make-bot-ui`. It installs Tailscale with `curl | sudo sh` and serves on `0.0.0.0`, which doesn't belong on a work laptop. Keep it removed when merging from the mirror.
 
-This fork also changes how agents treat an operator's go. They ask before anything that leaves the repo or is hard to undo, take a go only from the operator, pass it on to agents they start, and never send chat or email. Most of these rules are in `skills/poteto-mode/`, some are in other skills, such as `principle-never-block-on-the-human`, and a few are restated in `docs/` and further down this README. Keep them when merging from the mirror: where an incoming change clashes with one, keep the fork's rule. After committing the merge on the sync branch, read its whole effect on this fork, and restore any of these rules that a change dropped, reworded, limited or loosened. A limit can be a new label, heading or lead-in above a rule, or a new sentence beside it.
+This fork also changes how agents treat an operator's go. They ask before anything that leaves the repo or is hard to undo, take a go only from the operator, pass it on to agents they start, and never send chat or email. Most of these rules are in `skills/poteto-mode/`, some are in other skills, such as `principle-never-block-on-the-human`, and a few are restated in `docs/` and further down this README. Keep them when merging from the mirror, and keep the fork's rule wherever an incoming change clashes with one. A new skill or playbook that tells agents to post, reply, mark a PR ready or merge gets the same rules.
+
+To merge from the mirror, cut a branch from this fork's `main` and land it through a pull request, rather than using GitHub's Sync fork button, which merges straight into `main` before anyone reads the change. After committing the merge, read its whole effect on this fork and restore any of this fork's changes above that a change dropped, reworded, limited or loosened. For the go rules, a limit can be a new label, heading, lead-in or sentence anywhere that narrows when a rule applies.
 
 ```bash
-git diff origin/main HEAD
+git fetch origin
+git switch -c sync-mirror origin/main
+git fetch https://github.com/backnotprop/pstack main
+git merge FETCH_HEAD
+git diff origin/main...HEAD
 ```
 <!-- mirror:end -->
 
