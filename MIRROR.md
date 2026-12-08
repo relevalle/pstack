@@ -29,7 +29,7 @@ Never copy Cursor's files onto `main` directly. That erases the edits.
    git merge upstream
    ```
 
-   A conflict means Cursor changed a line this mirror also changed. Keep Cursor's new meaning and reapply the harness-neutral wording.
+   A conflict means Cursor changed a line this mirror also changed. Keep Cursor's new meaning and reapply the harness-neutral wording. Where Cursor's new meaning clashes with a fork rule that makes an agent ask before acting outside the repo, or never send chat or email, keep the fork's rule. These rules run through `skills/poteto-mode/`, its playbooks and references included, so treat any conflict there as touching them. `mirror-assets/go-rules.py` in step 3 checks the core ones.
 
    Also keep the community fixes listed under "What this mirror changes" in `README.md`, unless Cursor has shipped the same fix. Then take Cursor's version and drop the fix from that list.
 
@@ -48,6 +48,12 @@ Never copy Cursor's files onto `main` directly. That erases the edits.
 
    ```bash
    python3 mirror-assets/codex-policy.py
+   ```
+
+   Then check that the fork's rules for a go survived the merge. It exits 1 and names each core rule in `worker.md` and `SKILL.md` that is missing or reworded. It can't see an added sentence that contradicts one or a rule elsewhere, so also read the merge's changes under `skills/poteto-mode/`, playbooks and references included. When it fails, restore the sentence; a sync never edits `mirror-assets/go-rules.py`:
+
+   ```bash
+   python3 mirror-assets/go-rules.py
    ```
 
 4. Add a row to the top of `SYNC-LOG.md` with the date, the upstream version, and the result. Add one also when nothing changed upstream.
