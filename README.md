@@ -1,4 +1,4 @@
-<!-- mirror:start — this top section is the mirror's, with this fork's edits. Everything after mirror:end is the upstream README from cursor/plugins/pstack, with the mirror's blog link and a few of this fork's edits. To merge from the mirror, follow "Merging from the mirror" below. MIRROR.md and SYNC-LOG.md are the mirror's own sync from Cursor; this fork doesn't run them. -->
+<!-- mirror:start — this top section is the mirror's, with this fork's edits. Everything after mirror:end is the upstream README from cursor/plugins/pstack, with the mirror's separator and blog link and a few of this fork's edits. To merge from the mirror, follow "Merging from the mirror" below. MIRROR.md and SYNC-LOG.md are the mirror's own sync from Cursor; this fork doesn't run them. -->
 <h1 align="center">pstack — relevalle fork</h1>
 
 <p align="center">
@@ -23,7 +23,7 @@ agy plugin install https://github.com/relevalle/pstack
 
 The [Antigravity adapter](./docs/harness/antigravity.md) maps pstack's Cursor names to Antigravity's tools, models and paths.
 
-This fork installs from `relevalle/pstack`, not from the mirror it forks (`backnotprop/pstack`), so an install gets only changes reviewed here. Keep these install commands, and the ones in `docs/harness/antigravity.md` and `skills/poteto-help/SKILL.md`, pointed at this fork when merging from the mirror.
+This fork installs from `relevalle/pstack`, not from the mirror it forks (`backnotprop/pstack`), so an install with these commands gets only changes reviewed here. The same commands are in `docs/harness/antigravity.md` and `skills/poteto-help/SKILL.md`, and any install command a merge adds points at this fork too.
 
 ## Skills
 
@@ -66,15 +66,15 @@ The mirror also carries two community fixes that aren't upstream yet:
 
 This fork replaces the mirror's header and sponsor block with the note at the top of this page, and deletes their images from `mirror-assets/`.
 
-This fork removes `make-bot-ui`. It installs Tailscale with `curl | sudo sh` and serves on `0.0.0.0`, which doesn't belong on a work laptop. Keep it removed when merging from the mirror.
+This fork removes `make-bot-ui`. It installs Tailscale with `curl | sudo sh` and serves on `0.0.0.0`, which doesn't belong on a work laptop.
 
-This fork changes how agents treat an operator's go, their approval for one action. Agents ask before anything that leaves the repo or is hard to undo, take a go only from the operator, relay it to agents they start, never send chat or email, and let a stricter rule from their kickoff or harness win. Most of these rules are in `skills/poteto-mode/`, some are in other skills, such as `principle-never-block-on-the-human`, and a few are restated in `docs/` and further down this page. Where an incoming change clashes with one, keep the fork's rule. A new skill or playbook that tells agents to take an action on the **Ask first** list in `skills/poteto-mode/SKILL.md`, such as posting, replying, marking a PR ready or merging, gets the same rules.
+This fork changes how agents treat an operator's go, their approval for one action. Agents ask before anything that leaves the repo or is hard to undo, take a go only from the operator, relay it to agents they start, open PRs as drafts, never send chat or email, and let a stricter rule from their kickoff or harness win. Most of these rules are in `skills/poteto-mode/`, some are in other skills, such as `principle-never-block-on-the-human`, and a few are restated in `docs/` and further down this page. A new skill or playbook that tells agents to take an action on the **Ask first** list in `skills/poteto-mode/SKILL.md`, such as posting, replying, marking a PR ready or merging, gets the same rules.
 
 This fork runs every subagent, panel seat, judge and second opinion on a Claude model, and never sends code, prompts, diffs or transcripts to another vendor's model. The rule is **Claude models only** in `skills/poteto-mode/SKILL.md`. The Claude defaults are in `arena`, `setup-pstack`, `swarm`, `no-prose`, `show-me-your-work`, `poteto-mode`'s eval playbook, `docs/harness/claude-code.md`, `docs/guide/` and further down this page. A new non-Claude model in a default or a step becomes a Claude one.
 
 ## Merging from the mirror
 
-Merge on a branch cut from this fork's `main`, and land it through a draft pull request. Don't use GitHub's Sync fork button or `gh repo sync`: when nothing conflicts, they merge straight into `main` before anyone reads the change. Delete a `sync-mirror` branch left from the last sync first. If a command before the merge fails, stop.
+Merge on a branch cut from this fork's `main`, and land it through a draft pull request with a merge commit, not a squash or rebase, so the next sync starts from this one. Don't use GitHub's Sync fork button or `gh repo sync`: they skip the pull request, and `gh repo sync --force` resets this fork's changes away. Delete a `sync-mirror` branch left from the last sync first, both locally and on `origin`. If a command before the merge fails, stop.
 
 ```bash
 git fetch origin
@@ -83,7 +83,7 @@ git fetch https://github.com/backnotprop/pstack main
 git merge FETCH_HEAD
 ```
 
-If the merge says "Already up to date", there is nothing to land. Otherwise resolve any conflict and commit the merge. Then read its whole effect on this fork, and restore any of this fork's changes on this page that the merge dropped, reworded, limited or loosened. For the go rules, a limit can be a new label, heading, lead-in or sentence anywhere that narrows when a rule applies. Push the branch and open a draft pull request into this fork's `main`. If `main` moves before it lands, merge `origin/main` into the branch and read the diff again.
+If the merge says "Already up to date", there is nothing to land. Otherwise resolve any conflict and commit the merge. Then read its whole effect on this fork, and restore any fork change listed on this page that the merge dropped, reworded, limited or loosened. For the go rules, a limit can be a new label, heading, lead-in or sentence anywhere that narrows when a rule applies. Push the branch and open a draft pull request into this fork's `main`. If `main` moves before it lands, run `git fetch origin`, merge `origin/main` into the branch, read the diff again and push.
 
 ```bash
 git diff origin/main...HEAD
